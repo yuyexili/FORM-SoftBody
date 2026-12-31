@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 315" width="1080" height="315">
+<title>FORM | Pressure release, tip displacement in mm over time in ms</title>
+<rect width="1080" height="315" fill="#f5f8fc" rx="12"/>
+<g font-family="Segoe UI, Microsoft YaHei, sans-serif">
+<text x="26" y="40" fill="#ae500b" text-anchor="start" font-size="23" font-weight="700">球压</text>
+<text x="97" y="40" fill="#546379" text-anchor="start" font-size="16" font-weight="500">前端位移  /  mm</text>
+<text x="502" y="40" fill="#546379" text-anchor="end" font-size="15" font-weight="500">释放后  /  ms</text>
+<text x="51" y="251.2" fill="#546379" text-anchor="end" font-size="14" font-weight="500">-20</text>
+<path d="M69.0 246.2 H498.59999999999997" stroke="#dbe3ee" />
+<text x="51" y="202.0" fill="#546379" text-anchor="end" font-size="14" font-weight="500">0</text>
+<path d="M69.0 197.0 H498.59999999999997" stroke="#9dacc0" />
+<text x="51" y="152.8" fill="#546379" text-anchor="end" font-size="14" font-weight="500">20</text>
+<path d="M69.0 147.8 H498.59999999999997" stroke="#dbe3ee" />
+<text x="51" y="103.6" fill="#546379" text-anchor="end" font-size="14" font-weight="500">40</text>
+<path d="M69.0 98.6 H498.59999999999997" stroke="#dbe3ee" />
+<text x="140.6" y="278" fill="#546379" text-anchor="middle" font-size="15" font-weight="500">0</text>
+<text x="212.2" y="278" fill="#546379" text-anchor="middle" font-size="15" font-weight="500">100</text>
+<text x="283.79999999999995" y="278" fill="#546379" text-anchor="middle" font-size="15" font-weight="500">200</text>
+<text x="355.4" y="278" fill="#546379" text-anchor="middle" font-size="15" font-weight="500">300</text>
+<text x="427.0" y="278" fill="#546379" text-anchor="middle" font-size="15" font-weight="500">400</text>
+<text x="498.59999999999997" y="278" fill="#546379" text-anchor="middle" font-size="15" font-weight="500">500</text>
+<path d="M140.6 57 V249" stroke="#778799" stroke-dasharray="4 4"/>
+<text x="156.6" y="77" fill="#546379" text-anchor="start" font-size="15" font-weight="500">撤离</text>
+<polyline points="69.00,74.54 80.93,74.56 92.87,74.58 104.80,74.59 116.73,74.60 128.67,74.60 140.60,74.60 152.53,86.38 164.47,109.48 176.40,138.42 188.33,168.15 200.27,194.53 212.20,214.81 224.13,227.75 236.07,233.40 248.00,232.83 259.93,227.68 271.87,219.82 283.80,210.97 295.73,202.55 307.67,195.56 319.60,190.54 331.53,187.65 343.47,186.70 355.40,187.34 367.33,189.07 379.27,191.40 391.20,193.87 403.13,196.12 415.07,197.92 427.00,199.14 438.93,199.77 450.87,199.88 462.80,199.59 474.73,199.03 486.67,198.36 498.60,197.67" fill="none" stroke="#ae500b" stroke-linejoin="round" stroke-width="3.5"/>
+<circle cx="236.06666666666666" cy="233.40062" r="5" fill="#ae500b"/>
+<text x="251.06666666666666" y="240.40062" fill="#ae500b" text-anchor="start" font-size="17" font-weight="700">-14.8 mm</text>
+<text x="566" y="40" fill="#05736d" text-anchor="start" font-size="23" font-weight="700">板压</text>
+<text x="637" y="40" fill="#546379" text-anchor="start" font-size="16" font-weight="500">前端位移  /  mm</text>
+<text x="1042" y="40" fill="#546379" text-anchor="end" font-size="15" font-weight="500">释放后  /  ms</text>
+<text x="591" y="251.2" fill="#546379" text-anchor="end" font-size="14" font-weight="500">-20</text>
+<path d="M609.0 246.2 H1038.6" stroke="#dbe3ee" />
+<text x="591" y="202.0" fill="#546379" text-anchor="end" font-size="14" font-weight="500">0</text>
+<path d="M609.0 197.0 H1038.6" stroke="#9dacc0" />
+<text x="591" y="152.8" fill="#546379" text-anchor="end" font-size="14" font-weight="500">20</text>
+<path d="M609.0 147.8 H1038.6" stroke="#dbe3ee" />
+<text x="591" y="103.6" fill="#546379" text-anchor="end" font-size="14" font-weight="500">40</text>
+<path d="M609.0 98.6 H1038.6" stroke="#dbe3ee" />
+<text x="680.6" y="278" fill="#546379" text-anchor="middle" font-size="15" font-weight="500">0</text>
+<text x="752.2" y="278" fill="#546379" text-anchor="middle" font-size="15" font-weight="500">100</text>
+<text x="823.8" y="278" fill="#546379" text-anchor="middle" font-size="15" font-weight="500">200</text>
+<text x="895.4" y="278" fill="#546379" text-anchor="middle" font-size="15" font-weight="500">300</text>
+<text x="967.0" y="278" fill="#546379" text-anchor="middle" font-size="15" font-weight="500">400</text>
+<text x="1038.6" y="278" fill="#546379" text-anchor="middle" font-size="15" font-weight="500">500</text>
+<path d="M680.6 57 V249" stroke="#778799" stroke-dasharray="4 4"/>
+<text x="696.6" y="77" fill="#546379" text-anchor="start" font-size="15" font-weight="500">撤离</text>
+<polyline points="609.00,78.43 620.93,78.43 632.87,78.43 644.80,78.43 656.73,78.43 668.67,78.43 680.60,78.43 692.53,94.80 704.47,119.04 716.40,147.34 728.33,175.91 740.27,201.11 752.20,220.20 764.13,231.85 776.07,236.12 788.00,234.19 799.93,227.88 811.87,219.14 823.80,209.78 835.73,201.16 847.67,194.22 859.60,189.39 871.53,186.75 883.47,186.08 895.40,186.96 907.33,188.88 919.27,191.36 931.20,193.93 943.13,196.24 955.07,198.07 967.00,199.31 978.93,199.95 990.87,200.06 1002.80,199.75 1014.73,199.18 1026.67,198.48 1038.60,197.77" fill="none" stroke="#05736d" stroke-linejoin="round" stroke-width="3.5"/>
+<circle cx="776.0666666666666" cy="236.11646" r="5" fill="#05736d"/>
+<text x="791.0666666666666" y="243.11646" fill="#05736d" text-anchor="start" font-size="17" font-weight="700">-15.9 mm</text>
+<path d="M540 23 V291" stroke="#d7e0ed"/></g></svg>
