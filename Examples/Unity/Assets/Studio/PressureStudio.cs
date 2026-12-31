@@ -148,10 +148,7 @@ public partial class PressureStudio : MonoBehaviour {
     if(sphereOn&&reach>0)goal+=BallSpread(p,w);
     if(planeOn)goal+=PlateSpread(p,w);
     goal=Vector3.ClampMagnitude(goal,.077f*w);
-    for(int j=0;j<sub;j++){
-     vel[i]+=((p+goal-pos[i])*omega*omega-2*omega*damping*vel[i])*h;
-     pos[i]+=vel[i]*h;
-    }
+    Form.Physics.SoftBodyMath.Integrate(ref pos[i],ref vel[i],p+goal,omega,damping,h,sub);
    }
 
    Project(sphereOn||planeOn,dt);

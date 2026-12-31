@@ -1,5 +1,17 @@
 {
   "dependencies": {
+    "com.form.softbody.core": {
+      "version": "file:../../../Core",
+      "depth": 0,
+      "source": "local",
+      "dependencies": {}
+    },
+    "com.form.softbody.data": {
+      "version": "file:../../../Data",
+      "depth": 0,
+      "source": "local",
+      "dependencies": {}
+    },
     "com.unity.burst": {
       "version": "2.0.0",
       "depth": 2,

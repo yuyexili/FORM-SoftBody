@@ -69,7 +69,7 @@ public partial class PressureStudio {
      int bad=0;
      for(int k=0;k<faces.Length;k+=3){
       int a=faces[k],b=faces[k+1],c=faces[k+2];
-      if(sphereOn)minGap=Min(minGap,(Nearest(center,pos[a],pos[b],pos[c])-center).magnitude-radius);
+      if(sphereOn)minGap=Min(minGap,(Form.Physics.SoftBodyMath.Nearest(center,pos[a],pos[b],pos[c])-center).magnitude-radius);
       if(weights[a]+weights[b]+weights[c]<.0001f)continue;
       var n=Vector3.Cross(rest[b]-rest[a],rest[c]-rest[a]);
       if(n.sqrMagnitude>1e-14f&&Vector3.Dot(n,Vector3.Cross(pos[b]-pos[a],pos[c]-pos[a]))<=0)bad++;

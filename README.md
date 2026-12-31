@@ -1,44 +1,29 @@
-<div align="center">
+# FORM SoftBody · 软体物理
 
-# FORM · 软体交互台
+**接触与回弹计算 · 预计算形变场 · 可复现的数值基准**
 
-**压下去、松开手，看看形状如何恢复。**
+FORM 将离线有限元位移场和实时接触修正结合起来。可以单独读取数据、在 Unity 中调用数值函数，或用相同输入比较算法改动。
 
-Unity 6.7 LTS　·　URP　·　C#　·　中文交互界面
+**English** · Soft-body math, precomputed displacement fields and reproducible benchmarks. Read the fields with [Python](Examples/Python) or run the [Unity example](Examples/Unity). Clone the entire repository and open `Examples/Unity` in Unity Hub.
 
-[快速运行](#快速运行)　/　[回弹曲线](#回弹曲线)　/　[如何参与](CONTRIBUTING.md)　/　[致谢](#致谢)
-
-</div>
-
-![三栏 Unity 实机动图，依次展示球压与释放、玻璃板挤压和仰卧回落](Docs/interactions.gif)
-
-| 球压与释放 | 玻璃板挤压 | 仰卧回落 |
+| 入口 | 包含内容 | 运行条件 |
 | --- | --- | --- |
-| 沿表面拖动球体，观察接触边缘隆起和松手余摆。 | 从正面推进再撤板，观察接触面铺开及周围轮廓变化。 | 改变躯干姿态，观察重力方向变化后前端回落和两侧展开。 |
+| [Core](Core) | 阻尼回弹积分、点到三角形最近点、平面接触修正、有向体积计算 | Unity C# 包，可独立于交互台使用 |
+| [Data](Data) | 30 组局部响应、6 组重力场、5 组形态增量及跑步位移 | [二进制格式](Docs/Data.md) |
+| [Benchmarks](Benchmarks) | 13 组交互、17 组动作、3,706 帧动作数据及 288 帧瞬态数据 | CSV，电子表格可读 |
+| [Tools](Tools) | 网格处理、场映射、离线计算、曲线生成 | [重建说明](Docs/Data.md) |
+| [Examples](Examples) | Python 数据读取和 Unity 交互实验 | 各示例独立说明 |
 
-FORM 是一个可复现实验的 Unity 软体交互项目。用相同的模型和输入轨迹，比较不同算法产生的接触、位移和回弹。上方三组演示取自项目的 Unity Game 视图。
+## 从数据开始
 
-**English** · Open `Assets/Scenes/SampleScene.unity` in Unity 6000.7.1f1 and press **Play**. Drag with the left mouse button to interact, right-drag to orbit, scroll to zoom and press **R** to reset. The precomputed sample is included.
+在仓库根目录运行，只需要 Python 3.10 或更新版本。下面两条命令导出同一个网格的站姿基准和重力朝胸壁时的原始形变。
 
-## 快速运行
+```sh
+python Examples/Python/read_fields.py standing --obj standing.obj
+python Examples/Python/read_fields.py back --obj back.obj
+```
 
-1. 在 Unity Hub 中添加仓库根目录，使用 Unity **6000.7.1f1**。首次导入需要获取清单中的 Unity 软件包。
-2. 打开 [SampleScene](Assets/Scenes/SampleScene.unity)，按 **Play** 并切换到 **Game**。模型和工具在运行时创建。
-3. 点 **动作实验 → 按下再释放**，从侧面观察压入和回弹。再试 **仰卧静置** 和 **俯卧承托**。按 **R** 可恢复默认体型与视角。
-
-仓库包含演示所需的四份预计算数据。直接运行不需要 Blender、Python、CUDA 或源 FBX。开发环境为 Windows，中文界面建议安装微软雅黑或黑体。
-
-## 交互面板
-
-![运行画面，包含球压与释放、动作列表和实时测量曲线](Docs/demo.png)
-
-| 操作 | 效果 |
-| --- | --- |
-| 左键按住活动表面并拖动 | 使用球压或抓取，松开后观察回弹 |
-| 右键拖动，滚轮缩放 | 转向和急停会引入虚拟惯性，缓慢旋转便于观察 |
-| 玻璃板模式左拖、中键拖动 | 推进或撤回、旋转板面 |
-| 球与板并用时按 Shift 左拖 | 单独移动玻璃板 |
-| 暂停、正面、侧面 | 冻结动作或直接切换观察位置 |
+两份 OBJ 使用相同的顶点顺序，可以逐点比较。原始重力场还没有叠加示例中的接触、姿势和体积修正。
 
 ## 回弹曲线
 
@@ -53,16 +38,15 @@ FORM 是一个可复现实验的 Unity 软体交互项目。用相同的模型�
 
 曲线使用脚本固定输入，反向峰值取右侧前端参考点。动图演示使用了额外的拖动和视角变化。可用 [绘图脚本](Tools/plot_release.py) 从测试输出重新生成曲线。
 
-## 当前边界
+## Unity 示例 · 软体交互台
 
-示例用 Siroino 成人上身网格。Unity 混合离线有限元位移场，再做接触投影、近似体积保持、惯性和防翻面修正。数据与拓扑、活动点次序和坐标系绑定，任意 FBX、VRM 和自由史莱姆尚不能直接替换。界面上的测量值用于比较模拟，不能用来推断真实人体参数或受力。部分倾斜和复合接触仍可能穿插。
+![球压、玻璃板压与仰卧回落的实机对照](Docs/interactions.gif)
 
-## 从哪里开始改
+下载完整仓库，在 Unity Hub 中添加 **Examples/Unity**，用 Unity 6000.7.1f1 打开 SampleScene 并按 Play。[查看交互指南和界面截图](Examples/Unity) · [运行回归测试](CONTRIBUTING.md)
 
-- [交互入口](Assets/Studio/Interaction.cs) 和 [面板](Assets/Studio/Panel.cs) 处理鼠标、演示和曲线。
-- [主循环](Assets/Studio/PressureStudio.cs)、[接触](Assets/Studio/Contact.cs) 和 [体积修正](Assets/Studio/Volume.cs) 负责局部形变。
-- [姿态与惯性](Assets/Studio/Motion.cs) 和 [重力与承托](Assets/Studio/Gravity.cs) 分开处理躯干运动和局部响应。
-- [协作与回归测试](CONTRIBUTING.md) 说明如何复现实验和比较结果。[数据与重建](Docs/Data.md) 说明各资源的含义和离线工具。
+## 适用范围
+
+核心包提供可复用的计算函数。双侧体积分区、躯干锚点和碰撞限位仍由示例实现。预计算数据绑定 Siroino 示例拓扑，无法直接套用任意角色或史莱姆。所有记录均为模拟结果，不能代替人体测量。欢迎提交同输入下的实验对照，详情见 [协作指南](CONTRIBUTING.md)。
 
 ## 致谢
 

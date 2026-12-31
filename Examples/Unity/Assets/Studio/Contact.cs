@@ -1,3 +1,4 @@
+using static Form.Physics.SoftBodyMath;
 using UnityEngine;
 using static UnityEngine.Mathf;
 public partial class PressureStudio {
@@ -161,10 +162,7 @@ public partial class PressureStudio {
   const float shell=.0012f;
   if(planeOn){
    float h=PlaneDistance(p);
-   if(h<shell){
-    p+=planeNormal*(shell-h);
-    vel[i]-=planeNormal*Min(0,Vector3.Dot(vel[i],planeNormal));
-   }
+   p+=PlaneCorrection(planeNormal,h,shell,ref vel[i]);
   }
   if(sphereOn){
    Vector3 d=p-center;float z=Vector3.Dot(d,ballAxis);
@@ -182,23 +180,6 @@ public partial class PressureStudio {
    }
   }
   pos[i]=p;
- }
- // Closest point test includes edges and triangle interiors, not just simulated vertices.
- static Vector3 Nearest(Vector3 p,Vector3 a,Vector3 b,Vector3 c){
-  Vector3 ab=b-a,ac=c-a,ap=p-a;
-  float d1=Vector3.Dot(ab,ap),d2=Vector3.Dot(ac,ap);
-  if(d1<=0&&d2<=0)return a;
-  Vector3 bp=p-b;float d3=Vector3.Dot(ab,bp),d4=Vector3.Dot(ac,bp);
-  if(d3>=0&&d4<=d3)return b;
-  float vc=d1*d4-d3*d2;
-  if(vc<=0&&d1>=0&&d3<=0)return a+ab*(d1/Max(1e-16f,d1-d3));
-  Vector3 cp=p-c;float d5=Vector3.Dot(ab,cp),d6=Vector3.Dot(ac,cp);
-  if(d6>=0&&d5<=d6)return c;
-  float vb=d5*d2-d1*d6;
-  if(vb<=0&&d2>=0&&d6<=0)return a+ac*(d2/Max(1e-16f,d2-d6));
-  float va=d3*d6-d5*d4;
-  if(va<=0&&d4>=d3&&d5>=d6)return b+(c-b)*((d4-d3)/Max(1e-16f,d4-d3+d5-d6));
-  return a+(ab*vb+ac*vc)/Max(1e-25f,va+vb+vc);
  }
  float Retreat(Vector3[] vertices,int[] indices){
   float retreat=0,r=radius+.0004f;

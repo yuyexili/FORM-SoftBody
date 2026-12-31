@@ -4,7 +4,7 @@
 
 ## 运行测试
 
-在 Unity 中退出播放，选择 **Tools → FORM → Run regression checks**。这会打开示例场景并进入播放，执行完后回到手动球压。若要使用命令行，请先关闭这个副本的编辑器，在项目根目录运行以下 PowerShell 命令。将 `UNITY_EDITOR` 环境变量指向本机的 Unity.exe。
+在 Unity Hub 添加完整仓库中的 `Examples/Unity`，进入编辑器后退出播放，选择 **Tools → FORM → Run regression checks**。这会打开示例场景并进入播放，执行完后回到手动球压。若要使用命令行，请先关闭这个副本的编辑器，在仓库的 `Examples/Unity` 目录运行以下 PowerShell 命令。将 `UNITY_EDITOR` 环境变量指向本机的 Unity.exe。
 
 ```powershell
 & $env:UNITY_EDITOR -batchmode -nographics -projectPath "$PWD" -executeMethod FormChecks.Run -logFile "$PWD/form-check.log"
@@ -14,7 +14,7 @@
 
 | 输出位置 | 内容 |
 | --- | --- |
-| `Screenshots/Studio/checks.csv` | 13 组交互与 17 组动作的汇总。对照 [基准](Docs/baseline.csv) |
+| `Screenshots/Studio/checks.csv` | 13 组交互与 17 组动作的汇总。对照 [基准](Benchmarks/checks.csv) |
 | `Screenshots/Studio/response.csv` | 转向急停、球压和玻璃板的瞬态曲线，帧 0 为撤除输入的第一帧 |
 | `Screenshots/Studio/motion.csv` | 每组动作 218 帧，固定步长 1/60 秒。记录局部位移、翻面数、腹壁漂移、体积差等 |
 

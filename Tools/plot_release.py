@@ -3,7 +3,7 @@ import csv
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
-with (root / "Screenshots/Studio/response.csv").open(encoding="utf-8-sig") as f:
+with (root / "Benchmarks/response.csv").open(encoding="utf-8-sig") as f:
     rows = list(csv.DictReader(f))
 
 def text(x, y, label, size=16, fill="#546379", anchor="start", weight=500):

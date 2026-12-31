@@ -24,7 +24,7 @@ public partial class PressureStudio {
   for(int k=0;k<faces.Length;k+=3){
    int a=faces[k],b=faces[k+1],c=faces[k+2];
    if(weights[a]+weights[b]+weights[c]==0)continue;
-   double value=Vector3.Dot(p[a],Vector3.Cross(p[b],p[c]));
+   double value=Form.Physics.SoftBodyMath.SignedVolume6(p[a],p[b],p[c]);
    if(rest[a].x+rest[b].x+rest[c].x<0)l+=value;else r+=value;
   }
   output[0]=(float)(l/6);output[1]=(float)(r/6);

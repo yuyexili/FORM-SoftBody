@@ -1,6 +1,6 @@
 # 示例数据与离线重建
 
-克隆后的默认运行路径只读 `Assets/Studio/Resources` 中的四个二进制文件和 Weave 着色器。坐标以米为单位，Y 朝上，+Z 朝向胸壁。数值是小端 float32 或 int32，一个向量含连续的 x、y、z 三个浮点数。
+克隆后的默认运行路径只读 `Data/Resources` 中的四个二进制文件和 Unity 示例中的 Weave 着色器。坐标以米为单位，Y 朝上，+Z 朝向胸壁。数值是小端 float32 或 int32，一个向量含连续的 x、y、z 三个浮点数。
 
 | 文件 | 顺序和数量 |
 | --- | --- |
@@ -29,4 +29,4 @@ python Tools/gravity_fields.py
 
 `extract.py` 导出形态键与权重。接着生成裁剪网格、形态增量和棋盘坐标。`response.py` 在 CUDA 上计算 30 组加载响应。`transfer.py` 将响应和跑步轨迹映射到活动点，最后一步生成重力场。
 
-输出写入 `Tools/output`，不会自动覆盖运行示例。核对四个文件的顺序和尺寸后，以一组替换同名资源，保留原有 .meta 文件，然后运行 [回归测试](../CONTRIBUTING.md)。要更新 README 的曲线，在测试结束后使用 Python 3.10 或更新版本运行 `python Tools/plot_release.py`。
+输出写入 `Tools/output`，不会自动覆盖运行示例。核对四个文件的顺序和尺寸后，以一组替换同名资源，保留原有 .meta 文件，然后运行 [回归测试](../CONTRIBUTING.md)。要更新 README 的曲线，先核对输出并将 response.csv 更新到 Benchmarks，再使用 Python 3.10 或更新版本运行 `python Tools/plot_release.py`。
