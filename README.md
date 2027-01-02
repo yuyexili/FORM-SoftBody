@@ -4,7 +4,9 @@
 
 FORM 将离线有限元位移场和实时接触修正结合起来。可以单独读取数据、在 Unity 中调用数值函数，或用相同输入比较算法改动。
 
-**English** · Soft-body math, precomputed displacement fields and reproducible benchmarks. Read the fields with [Python](Examples/Python) or run the [Unity example](Examples/Unity). Clone the entire repository and open `Examples/Unity` in Unity Hub.
+**[在线体验 · 打开软体交互台](https://yuyexili.github.io/FORM-SoftBody/)**　无需安装 Unity。建议使用支持 WebGL 2 的电脑浏览器，首次加载约 18 MB。进入「动作实验」选择「按下再释放」，即可观察接触范围和回弹曲线。
+
+**English** · [Try the browser demo](https://yuyexili.github.io/FORM-SoftBody/) · Soft-body math, precomputed displacement fields and reproducible benchmarks. Read the fields with [Python](Examples/Python) or run the [Unity example](Examples/Unity). Clone the entire repository and open `Examples/Unity` in Unity Hub.
 
 | 入口 | 包含内容 | 运行条件 |
 | --- | --- | --- |
