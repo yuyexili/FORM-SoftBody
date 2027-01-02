@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#122035">
+<title>FORM · 软体交互台</title>
+<meta name="description" content="在浏览器里实时体验球压、板压和抓取，观察接触范围、重力形变和释放后的回弹曲线。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23087e79'/%3E%3Cpath fill='white' d='M10 9h21v5H16v5h11v5H16v9h-6z'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#122035;color:#f5f9fc;font:14px system-ui,"Microsoft YaHei",sans-serif;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+main{position:relative;flex:1;min-height:0}canvas{width:100%;height:100%;display:block;touch-action:none;outline:0}
+footer{padding:0 max(18px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(18px,env(safe-area-inset-left));display:flex;align-items:center;min-height:36px;gap:22px;font-size:13px;color:#b9cbdb}
+footer span{margin-right:auto}a,button{color:inherit;background:none;font:inherit;border:0;padding:0;cursor:pointer;text-decoration:none;white-space:nowrap}button:hover,a:hover{color:#82ebe0}button:focus-visible,a:focus-visible{outline:2px solid #82ebe0}
+#load,#rotate{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,#223d50,transparent 80%),#122035;place-content:center;display:grid;justify-items:center;text-align:center;padding:24px}
+#load[hidden],#rotate,[hidden]{display:none}
+h1{font-size:clamp(26px,4vw,46px);letter-spacing:.06em;margin:0 0 10px}b{color:#6fe2d5}
+p{color:#c6d3de;line-height:1.7;margin:8px 0}
+progress{width:min(360px,75vw);height:6px;accent-color:#52d6c8;margin:22px 0 8px;border:none;border-radius:4px;overflow:hidden}
+progress::-webkit-progress-bar{background:#37495f}progress::-webkit-progress-value{background:#52d6c8}
+#retry{border:1px solid #52d6c8;border-radius:6px;padding:9px 22px;margin:12px}
+@media(max-width:900px),(max-height:550px){footer{font-size:11px;min-height:27px;gap:14px}.detail{display:none}}
+@media(orientation:portrait) and (max-width:850px){#rotate{display:grid}footer span{display:none}footer{justify-content:center}}
+</style>
+<main>
+<canvas id="unity-canvas" width="1440" height="864" tabindex="0" aria-label="FORM 软体交互台。左键施力，右键转动，滚轮缩放，R 复位。"></canvas>
+<section id="load" role="status">
+<h1>FORM <b>/</b> 软体交互台</h1>
+<p>按住模型施力，松手观察回弹。也可以从「动作实验」开始。</p>
+<progress id="bar" max="1" value="0"></progress>
+<p id="note">正在载入模拟器…</p>
+<button id="retry" hidden onclick="location.reload()">重新加载</button>
+<noscript>请启用 JavaScript 后重新打开。</noscript>
+</section>
+<section id="rotate"><h1>请横屏体验</h1><p>横屏后可以同时看到模型和控制面板。<br>完整鼠标操作建议使用电脑浏览器。</p></section>
+</main>
+<footer>
+<span id="hint">FORM SoftBody <span class="detail">　·　实时模拟，数值仅供实验参考</span></span>
+<a href="https://github.com/yuyexili/FORM-SoftBody" target="_blank" rel="noopener">GitHub ↗</a>
+<a href="notices.txt" target="_blank" rel="noopener">来源与许可</a>
+<button id="copy">复制链接</button><button id="full">全屏</button>
+</footer>
+<script>
+const el=id=>document.getElementById(id), canvas=el('unity-canvas');
+const fail=message=>{
+  el('load').hidden=false;el('bar').hidden=true;el('retry').hidden=false;
+  el('note').textContent=message;
+};
+el('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(location.href);el('copy').textContent='已复制';setTimeout(()=>el('copy').textContent='复制链接',1800)}
+  catch{prompt('复制此链接',location.href)}
+};
+el('full').hidden=!document.fullscreenEnabled;
+el('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+document.onfullscreenchange=()=>el('full').textContent=document.fullscreenElement?'退出全屏':'全屏';
+canvas.oncontextmenu=e=>e.preventDefault();
+canvas.addEventListener('wheel',e=>e.preventDefault(),{passive:false});
+canvas.addEventListener('webglcontextlost',()=>fail('图形上下文已丢失，请关闭其他占用显卡的页面后重试。'));
+// Use the same mouse path as the desktop player. A second finger switches to orbit.
+if(navigator.maxTouchPoints){
+  el('hint').textContent='单指操作 · 双指旋转';
+  let button=-1,last;
+  function mouse(type,t,btn){
+    canvas.dispatchEvent(new MouseEvent(type,{bubbles:true,cancelable:true,view:window,clientX:t.clientX,clientY:t.clientY,button:btn,buttons:type==='mouseup'?0:btn===0?1:2}));
+  }
+  function touch(e){
+    e.preventDefault();e.stopImmediatePropagation();
+    const t=e.touches[0],next=e.touches.length>1?2:t?0:-1;
+    if(button!==next){
+      if(button>=0)mouse('mouseup',last,button);
+      button=next===0&&e.type!=='touchstart'&&button!==0?-1:next;
+      if(button>=0){canvas.focus();mouse('mousemove',t,button);mouse('mousedown',t,button)}
+    }else if(t&&button>=0)mouse('mousemove',t,button);
+    last=t;
+  }
+  for(const type of ['touchstart','touchmove','touchend','touchcancel'])canvas.addEventListener(type,touch,{passive:false,capture:true});
+}
+const config={"companyName": "FORM", "productName": "FORM SoftBody", "productVersion": "1.0", "streamingAssetsUrl": "StreamingAssets", "dataUrl": "Build/02b1c0d907b7f285334f200088b1da2d.data.unityweb", "frameworkUrl": "Build/80a915c32d529b1a68db596e54b3024a.framework.js.unityweb", "codeUrl": "Build/96d5759af026d5931edcc5f744e2ef30.wasm.unityweb"};
+config.devicePixelRatio=Math.min(devicePixelRatio,Math.max(1,1920/innerWidth),2);
+config.showBanner=(s,type)=>{if(type==='error')fail('模拟器启动失败。请检查网络和浏览器的图形加速设置后重试。');console.warn(s)};
+const script=document.createElement('script');
+script.src='Build/7002265b28c23fc9b825ab5a7f610a03.loader.js';
+script.onerror=()=>fail('加载文件失败，请检查网络后重试。');
+script.onload=()=>{
+  createUnityInstance(canvas,config,p=>{
+    el('bar').value=p;el('note').textContent=p<.9?'正在载入模拟器　'+Math.floor(p*100)+'%':'正在初始化场景…';
+  }).then(()=>{el('load').hidden=true;canvas.focus()}).catch(err=>{console.error(err);fail('启动失败。请在支持 WebGL 2 的浏览器中启用图形加速后重试。')});
+};
+if(!window.WebAssembly||!document.createElement('canvas').getContext('webgl2'))fail('当前浏览器未启用 WebGL 2 或 WebAssembly。请检查硬件加速设置，或更换电脑浏览器。');
+else document.head.appendChild(script);
+</script>
+</html>
